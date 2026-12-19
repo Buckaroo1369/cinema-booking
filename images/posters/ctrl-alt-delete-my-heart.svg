@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="A cracked heart under three keyboard keys">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#3a0f26"/>
+      <stop offset="1" stop-color="#8f2447"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect width="400" height="600" fill="url(#bg)"/>
+
+  <!-- the three keyboard keys -->
+  <g fill="#2a0a1a" stroke="#f4ead5" stroke-width="2" stroke-opacity="0.6">
+    <rect x="62" y="48" width="84" height="48" rx="8"/>
+    <rect x="158" y="48" width="84" height="48" rx="8"/>
+    <rect x="254" y="48" width="84" height="48" rx="8"/>
+  </g>
+  <g fill="#f4ead5" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle">
+    <text x="104" y="79">Ctrl</text>
+    <text x="200" y="79">Alt</text>
+    <text x="296" y="79">Del</text>
+  </g>
+
+  <!-- the heart -->
+  <path d="M200 400 C 90 320 80 200 150 175 C 180 165 200 185 200 205 C 200 185 220 165 250 175 C 320 200 310 320 200 400 Z" fill="#ff5d7a"/>
+
+  <!-- the crack -->
+  <polyline points="200,205 182,250 218,290 190,335 206,385" fill="none" stroke="#3a0f26" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

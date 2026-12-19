@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="A haunted house under a moon shaped like a semicolon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#0d0716"/>
+      <stop offset="1" stop-color="#4a2270"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect width="400" height="600" fill="url(#bg)"/>
+
+  <!-- stars -->
+  <g fill="#f4ead5" opacity="0.7">
+    <circle cx="50" cy="60" r="2"/>
+    <circle cx="340" cy="48" r="2"/>
+    <circle cx="368" cy="200" r="2.5"/>
+    <circle cx="30" cy="250" r="2"/>
+    <circle cx="90" cy="150" r="1.5"/>
+  </g>
+
+  <!-- the moon, with a semicolon cut into it -->
+  <circle cx="200" cy="170" r="95" fill="#f4ead5"/>
+  <circle cx="200" cy="135" r="13" fill="#4a2270"/>
+  <circle cx="200" cy="195" r="13" fill="#4a2270"/>
+  <path d="M212 198 Q212 224 188 238" fill="none" stroke="#4a2270" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- the house: body, roof, tower, tower roof, ground -->
+  <g fill="#07030d">
+    <rect x="110" y="400" width="180" height="90"/>
+    <polygon points="100,400 200,330 300,400"/>
+    <rect x="250" y="350" width="40" height="140"/>
+    <polygon points="244,350 270,298 296,350"/>
+    <rect x="0" y="480" width="400" height="120"/>
+  </g>
+
+  <!-- glowing windows -->
+  <g fill="#f0b429">
+    <rect x="135" y="420" width="22" height="30"/>
+    <rect x="195" y="420" width="22" height="30"/>
+    <rect x="260" y="372" width="20" height="26"/>
+  </g>
+</svg>

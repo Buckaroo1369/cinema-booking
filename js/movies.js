@@ -9,28 +9,28 @@ const movies = [
     title: "Ctrl+Alt+Delete My Heart",
     genre: "Romance",
     tagline: "Some memories refuse to be force-quit.",
-    posterGradient: "linear-gradient(160deg, #3a0f26, #8f2447)"
+    poster: "images/posters/ctrl-alt-delete-my-heart.svg"
   },
   {
     id: "the-404-chronicles",
     title: "The 404 Chronicles",
     genre: "Mystery",
     tagline: "Somewhere, a page is waiting to be found.",
-    posterGradient: "linear-gradient(160deg, #08202c, #17606f)"
+    poster: "images/posters/the-404-chronicles.svg"
   },
   {
     id: "loop-forever",
     title: "Loop Forever",
     genre: "Sci-fi",
     tagline: "Same day. Same sky. Different you.",
-    posterGradient: "linear-gradient(160deg, #170e38, #1b6b72)"
+    poster: "images/posters/loop-forever.svg"
   },
   {
     id: "syntax-error-at-midnight",
     title: "Syntax Error at Midnight",
     genre: "Horror",
     tagline: "You missed one semicolon. It never forgave you.",
-    posterGradient: "linear-gradient(160deg, #0d0716, #4a2270)"
+    poster: "images/posters/syntax-error-at-midnight.svg"
   }
 ];
 
@@ -44,7 +44,8 @@ function createMovieCard(movie) {
   card.className = "movie-card";
 
   card.innerHTML = `
-    <div class="movie-poster" style="background: ${movie.posterGradient}">
+    <div class="movie-poster">
+      <img class="movie-poster__image" src="${movie.poster}" alt="Poster for ${movie.title}">
       <h3 class="movie-poster__title">${movie.title}</h3>
     </div>
     <p class="movie-card__genre">${movie.genre}</p>

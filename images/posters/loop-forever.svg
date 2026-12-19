@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="An astronaut inside glowing rings that loop around them">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#170e38"/>
+      <stop offset="1" stop-color="#1b6b72"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect width="400" height="600" fill="url(#bg)"/>
+
+  <!-- a few stars -->
+  <g fill="#f4ead5" opacity="0.7">
+    <circle cx="48" cy="70" r="2"/>
+    <circle cx="340" cy="52" r="2.5"/>
+    <circle cx="372" cy="210" r="2"/>
+    <circle cx="26" cy="300" r="2"/>
+    <circle cx="90" cy="460" r="2"/>
+    <circle cx="350" cy="430" r="2.5"/>
+  </g>
+
+  <!-- the loop: dashed rings, brighter toward the middle -->
+  <g fill="none" stroke="#7ff0e8" stroke-linecap="round">
+    <circle cx="200" cy="270" r="170" stroke-width="3" stroke-opacity="0.25" stroke-dasharray="40 24"/>
+    <circle cx="200" cy="270" r="135" stroke-width="3" stroke-opacity="0.4" stroke-dasharray="60 20"/>
+    <circle cx="200" cy="270" r="100" stroke-width="4" stroke-opacity="0.6" stroke-dasharray="80 16"/>
+    <circle cx="200" cy="270" r="65" stroke-width="4" stroke-opacity="0.85" stroke-dasharray="100 12"/>
+  </g>
+
+  <!-- the astronaut -->
+  <rect x="178" y="285" width="44" height="52" rx="14" fill="#f4ead5"/>
+  <rect x="180" y="330" width="16" height="34" rx="7" fill="#f4ead5"/>
+  <rect x="204" y="330" width="16" height="34" rx="7" fill="#f4ead5"/>
+  <circle cx="200" cy="262" r="26" fill="#f4ead5"/>
+  <ellipse cx="204" cy="262" rx="16" ry="12" fill="#170e38"/>
+</svg>
