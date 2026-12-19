@@ -1,0 +1,197 @@
+/* ==========================================================================
+   The Last Byte Cinema: main stylesheet
+   Sections: 1. Design tokens  2. Base  3. Header  4. Hero marquee  5. Footer
+   ========================================================================== */
+
+
+/* 1. DESIGN TOKENS
+   Every color and font lives here, so changing the look later
+   means editing these lines only. */
+:root {
+  --ink: #0e0a14;            /* page background: black with a hint of violet */
+  --ink-raised: #17111f;     /* surfaces that sit above the page */
+  --ivory: #f4ead5;          /* main text */
+  --ivory-dim: #b9ad98;      /* quieter text */
+  --gold: #f0b429;           /* accent: marquee glow, links on hover */
+  --gold-deep: #8a5a12;      /* marquee frame */
+  --bulb: #ffd479;           /* the little marquee lights */
+
+  --font-display: "Limelight", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+
+  --page-width: 1100px;
+}
+
+
+/* 2. BASE
+   Small reset, then the defaults every page inherits. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;      /* lets the footer sit at the bottom on short pages */
+  font-family: var(--font-body);
+  line-height: 1.6;
+  color: var(--ivory);
+  /* a soft "projector beam" of gold light falling from the top of the page */
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(240, 180, 41, 0.14), transparent 60%),
+    var(--ink);
+}
+
+main {
+  flex: 1;                     /* takes the leftover height, pushing the footer down */
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+a {
+  color: inherit;
+}
+
+/* keyboard users always see where they are */
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+
+/* 3. HEADER */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid rgba(244, 234, 213, 0.12);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--ivory-dim);
+  padding-bottom: 0.15rem;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--ivory);
+  border-bottom-color: var(--gold);
+}
+
+
+/* 4. HERO MARQUEE */
+.hero {
+  padding-top: clamp(1.5rem, 6vw, 4rem);
+}
+
+.marquee {
+  position: relative;
+  padding: clamp(3rem, 10vw, 6rem) clamp(1.5rem, 6vw, 4rem);
+  text-align: center;
+  background: var(--ink-raised);
+  border: 6px solid var(--gold-deep);
+  border-radius: 0.5rem;
+  box-shadow:
+    0 0 60px rgba(240, 180, 41, 0.18),     /* glow outside the frame */
+    inset 0 0 40px rgba(0, 0, 0, 0.6);     /* shadow inside the frame */
+}
+
+.marquee__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 9vw, 6rem);
+  line-height: 1.05;
+  color: var(--gold);
+  text-shadow: 0 0 24px rgba(240, 180, 41, 0.45);
+}
+
+.marquee__tagline {
+  margin: 1.25rem 0 0;
+  font-size: clamp(1rem, 2.6vw, 1.3rem);
+  color: var(--ivory-dim);
+}
+
+/* The bulbs: one dot drawn with a gradient, repeated along all four edges.
+   Two layers (::before and ::after) hold alternating bulbs and take turns
+   blinking, which gives the classic "chasing lights" look. */
+.marquee__bulbs {
+  position: absolute;
+  inset: 10px;                 /* keeps the bulbs just inside the frame */
+  pointer-events: none;
+}
+
+.marquee__bulbs::before,
+.marquee__bulbs::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, var(--bulb) 0 3px, transparent 4px),   /* top edge */
+    radial-gradient(circle, var(--bulb) 0 3px, transparent 4px),   /* bottom edge */
+    radial-gradient(circle, var(--bulb) 0 3px, transparent 4px),   /* left edge */
+    radial-gradient(circle, var(--bulb) 0 3px, transparent 4px);   /* right edge */
+  background-size: 24px 12px, 24px 12px, 12px 24px, 12px 24px;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  filter: drop-shadow(0 0 4px var(--bulb));
+  animation: bulb-flash 1.6s infinite;
+}
+
+/* first set of bulbs sits at the start of each edge */
+.marquee__bulbs::before {
+  background-position: 0 0, 0 100%, 0 0, 100% 0;
+}
+
+/* second set is shifted by half a tile, so it fills the gaps, and starts half a cycle late */
+.marquee__bulbs::after {
+  background-position: 12px 0, 12px 100%, 0 12px, 100% 12px;
+  animation-delay: -0.8s;
+}
+
+@keyframes bulb-flash {
+  0%, 49%   { opacity: 1; }
+  50%, 100% { opacity: 0.25; }
+}
+
+
+/* 5. FOOTER */
+.site-footer {
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--ivory-dim);
+  border-top: 1px solid rgba(244, 234, 213, 0.12);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+
+/* Respect people who turned off animations in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__bulbs::before,
+  .marquee__bulbs::after {
+    animation: none;
+  }
+}

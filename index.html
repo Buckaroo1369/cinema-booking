@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Last Byte Cinema</title>
+  <meta name="description" content="Book your seat at The Last Byte, a fictional cinema for people who read stack traces.">
+
+  <!-- Fonts: Limelight (art deco marquee look) for titles, DM Sans for everything else -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Limelight&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Top bar: brand on the left, page links on the right -->
+  <header class="site-header">
+    <a class="brand" href="index.html">The Last Byte</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero: a theater marquee with blinking bulbs around the frame -->
+    <section class="hero">
+      <div class="marquee">
+        <span class="marquee__bulbs" aria-hidden="true"></span>
+        <h1 class="marquee__title">The Last Byte</h1>
+        <p class="marquee__tagline">Pick a film. Pick your seat. Press play.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> The Last Byte Cinema. A fictional cinema built for learning.</p>
+  </footer>
+
+</body>
+</html>
