@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movie details | The Last Byte Cinema</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Limelight&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/movies.js" defer></script>
+  <script src="js/movie-details.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">The Last Byte</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- movie-details.js fills in everything that is empty here -->
+    <article class="movie-details" id="movie-details">
+      <img class="movie-details__poster" id="movie-poster" alt="">
+
+      <div class="movie-details__info">
+        <h1 class="movie-details__title" id="movie-title"></h1>
+        <p class="movie-details__meta" id="movie-meta"></p>
+        <p class="movie-details__synopsis" id="movie-synopsis"></p>
+
+        <h2 class="step-title">Pick a day</h2>
+        <div class="choice-row" id="date-options"></div>
+
+        <h2 class="step-title">Pick a time</h2>
+        <div class="choice-row" id="time-options"></div>
+
+        <a class="btn btn--disabled" id="continue-button" href="#" aria-disabled="true" tabindex="-1">Choose seats</a>
+      </div>
+    </article>
+
+    <!-- shown only when the address names a movie that does not exist -->
+    <p class="not-found" id="not-found" hidden>
+      We could not find that movie. <a href="index.html">Back to Now Showing</a>
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> The Last Byte Cinema. A fictional cinema built for learning.</p>
+  </footer>
+
+</body>
+</html>

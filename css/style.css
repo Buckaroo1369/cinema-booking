@@ -1,6 +1,5 @@
 /* ==========================================================================
    The Last Byte Cinema: main stylesheet
-   Sections: 1. Design tokens  2. Base  3. Header  4. Hero marquee  5. Footer
    ========================================================================== */
 
 
@@ -271,7 +270,106 @@ a {
   }
 }
 
-/* 6. FOOTER */
+/* 6. MOVIE DETAILS PAGE */
+
+/* makes the "hidden" attribute win over any display rule we set */
+[hidden] {
+  display: none !important;
+}
+
+.movie-details {
+  display: grid;
+  grid-template-columns: 320px 1fr;        /* poster on the left, info on the right */
+  gap: 3rem;
+  align-items: start;
+}
+
+.movie-details__poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border: 1px solid rgba(244, 234, 213, 0.12);
+  border-radius: 0.4rem;
+}
+
+.movie-details__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.1;
+  color: var(--gold);
+}
+
+.movie-details__meta {
+  margin: 0.5rem 0 1.25rem;
+  color: var(--ivory-dim);
+}
+
+.movie-details__synopsis {
+  max-width: 60ch;
+  margin: 0 0 2rem;
+}
+
+.step-title {
+  margin: 1.75rem 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.choice {
+  padding: 0.6rem 1.1rem;
+  font: inherit;
+  color: var(--ivory);
+  background: var(--ink-raised);
+  border: 1px solid rgba(244, 234, 213, 0.25);
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.choice:hover {
+  border-color: var(--gold);
+}
+
+/* the picked day or time */
+.choice[aria-pressed="true"] {
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.movie-details .btn {
+  margin-top: 2.25rem;
+}
+
+/* "Choose seats" before a day and time are picked */
+.btn--disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.not-found {
+  font-size: 1.2rem;
+}
+
+/* on phones, stack the poster above the info */
+@media (max-width: 700px) {
+  .movie-details {
+    grid-template-columns: 1fr;
+  }
+
+  .movie-details__poster {
+    max-width: 260px;
+  }
+}
+
+/* 7. FOOTER */
 .site-footer {
   padding: 1.5rem 1.25rem;
   text-align: center;
