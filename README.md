@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # The Last Byte Cinema
 
 A fictional cinema booking website. Pick a film, pick your seat, get a ticket.
@@ -30,3 +31,6 @@ No install needed. Open `index.html` in a browser.
 6. Checkout form with validation
 7. Ticket page
 8. My bookings (saved with localStorage)
+=======
+# cinema-booking
+>>>>>>> 96f1f29127c9c7255b1eac4072172eaf1ee56610
