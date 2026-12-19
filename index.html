@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Limelight&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/movies.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -31,8 +32,15 @@
         <span class="marquee__bulbs" aria-hidden="true"></span>
         <h1 class="marquee__title">The Last Byte</h1>
         <p class="marquee__tagline">Pick a film. Pick your seat. Press play.</p>
+        <a class="btn" href="#now-showing">See what is showing</a>
       </div>
     </section>
+    <!-- Now Showing: the grid starts empty, movies.js fills it with cards -->
+    <section id="now-showing" class="now-showing">
+      <h2 class="section-title">Now Showing</h2>
+      <div class="movie-grid" id="movie-grid"></div>
+    </section>
+  </main>
   </main>
 
   <footer class="site-footer">

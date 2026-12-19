@@ -173,8 +173,83 @@ a {
   50%, 100% { opacity: 0.25; }
 }
 
+/* 5. NOW SHOWING */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--gold);
+  border-radius: 0.4rem;
+}
 
-/* 5. FOOTER */
+.btn:hover {
+  filter: brightness(1.1);
+}
+
+.marquee .btn {
+  margin-top: 2rem;
+}
+
+.now-showing {
+  margin-top: 4.5rem;
+}
+
+.section-title {
+  margin: 0 0 1.75rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2.25rem;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);   /* four equal columns */
+  gap: 1.5rem;
+}
+
+.movie-poster {
+  display: flex;
+  align-items: flex-end;                   /* title sits at the bottom of the poster */
+  aspect-ratio: 2 / 3;                     /* classic poster shape */
+  padding: 1.25rem;
+  border: 1px solid rgba(244, 234, 213, 0.12);
+  border-radius: 0.4rem;
+}
+
+.movie-poster__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.movie-card__genre {
+  margin: 0.75rem 0 0;
+  font-weight: 700;
+}
+
+.movie-card__tagline {
+  margin: 0.15rem 0 0.5rem;
+  font-size: 0.95rem;
+  color: var(--ivory-dim);
+}
+
+.movie-card__link {
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* on narrower screens, two cards per row instead of four */
+@media (max-width: 900px) {
+  .movie-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 6. FOOTER */
 .site-footer {
   padding: 1.5rem 1.25rem;
   text-align: center;
