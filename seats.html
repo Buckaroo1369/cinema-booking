@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pick your seats | The Last Byte Cinema</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Limelight&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/movies.js" defer></script>
+  <script src="js/seats.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">The Last Byte</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="seats-page" id="seats-page">
+
+      <section class="seat-picker">
+        <h1 class="page-title">Pick your seats</h1>
+        <p class="show-info" id="show-info"></p>
+
+        <div class="screen" aria-hidden="true"></div>
+        <p class="screen-label">Screen</p>
+
+        <!-- seats.js draws the rows of seat buttons in here -->
+        <div class="seat-map" id="seat-map"></div>
+
+        <ul class="legend">
+          <li><span class="legend__swatch legend__swatch--available"></span>Available</li>
+          <li><span class="legend__swatch legend__swatch--selected"></span>Selected</li>
+          <li><span class="legend__swatch legend__swatch--taken"></span>Taken</li>
+        </ul>
+
+        <p class="seat-message" id="seat-message" role="status"></p>
+      </section>
+
+      <aside class="summary">
+        <h2 class="summary__title">Your booking</h2>
+        <p class="summary__movie" id="summary-movie"></p>
+        <p class="summary__time" id="summary-time"></p>
+
+        <p class="summary__label">Seats</p>
+        <p class="summary__seats" id="summary-seats">None yet</p>
+
+        <div class="summary__line">
+          <span id="summary-tickets"></span>
+          <span id="summary-subtotal"></span>
+        </div>
+        <div class="summary__total">
+          <span>Total</span>
+          <span id="summary-total"></span>
+        </div>
+
+        <a class="btn btn--disabled" id="checkout-button" href="#" aria-disabled="true" tabindex="-1">Continue to checkout</a>
+      </aside>
+
+    </div>
+
+    <!-- shown when the address is missing the movie, date, or time -->
+    <p class="not-found" id="not-found" hidden>
+      We could not find that showing. <a href="index.html">Back to Now Showing</a>
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> The Last Byte Cinema. A fictional cinema built for learning.</p>
+  </footer>
+
+</body>
+</html>

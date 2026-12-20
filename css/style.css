@@ -13,6 +13,7 @@
   --ivory-dim: #b9ad98;      /* quieter text */
   --gold: #f0b429;           /* accent: marquee glow, links on hover */
   --gold-deep: #8a5a12;      /* marquee frame */
+  --plum: #4b3d63;           /* available seats */
   --bulb: #ffd479;           /* the little marquee lights */
 
   --font-display: "Limelight", Georgia, serif;
@@ -369,7 +370,207 @@ a {
   }
 }
 
-/* 7. FOOTER */
+/* 7. SEAT SELECTION PAGE */
+.seats-page {
+  display: flex;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+.seat-picker {
+  flex: 1;
+  min-width: 0;                            /* lets the seat map shrink instead of overflowing */
+}
+
+.page-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 2.5rem);
+}
+
+.show-info {
+  margin: 0.5rem 0 2.25rem;
+  color: var(--ivory-dim);
+}
+
+/* the glowing screen at the front of the hall */
+.screen {
+  width: 70%;
+  height: 10px;
+  margin: 0 auto 0.5rem;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 40px rgba(240, 180, 41, 0.6);
+}
+
+.screen-label {
+  margin: 0 0 1.75rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--ivory-dim);
+}
+
+.seat-map {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.seat-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.seat-row__label {
+  width: 1.25rem;
+  color: var(--ivory-dim);
+}
+
+.seat-row__aisle {
+  width: 1.75rem;
+}
+
+.seat {
+  width: clamp(28px, 8vw, 38px);
+  height: clamp(26px, 7.5vw, 36px);
+  padding: 0;
+  background: var(--plum);
+  border: 1px solid #6b5c85;
+  border-radius: 10px 10px 4px 4px;        /* rounded top, like a seat back */
+  cursor: pointer;
+}
+
+.seat:hover:not(:disabled) {
+  border-color: var(--gold);
+}
+
+.seat:disabled {
+  background: #1c1626;
+  border-color: #2c2436;
+  cursor: not-allowed;
+}
+
+.seat[aria-pressed="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.75rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  color: var(--ivory-dim);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.legend__swatch {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #6b5c85;
+  border-radius: 5px;
+}
+
+.legend__swatch--available { background: var(--plum); }
+.legend__swatch--selected  { background: var(--gold); border-color: var(--gold); }
+.legend__swatch--taken     { background: #1c1626; border-color: #2c2436; }
+
+.seat-message {
+  min-height: 1.5rem;                      /* keeps the layout from jumping when a message appears */
+  margin: 1rem 0 0;
+  text-align: center;
+  color: var(--gold);
+}
+
+/* the booking summary on the right */
+.summary {
+  width: 340px;
+  flex: none;
+  padding: 1.75rem;
+  background: var(--ink-raised);
+  border: 1px solid rgba(244, 234, 213, 0.12);
+  border-radius: 0.6rem;
+}
+
+.summary__title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.6rem;
+}
+
+.summary__movie {
+  margin: 0;
+  font-weight: 700;
+}
+
+.summary__time {
+  margin: 0 0 1.25rem;
+  color: var(--ivory-dim);
+}
+
+.summary__label {
+  margin: 0;
+  color: var(--ivory-dim);
+}
+
+.summary__seats {
+  margin: 0 0 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.summary__line,
+.summary__total {
+  display: flex;
+  justify-content: space-between;
+}
+
+.summary__line {
+  color: var(--ivory-dim);
+}
+
+.summary__total {
+  margin: 0.75rem 0 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(244, 234, 213, 0.12);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.summary__total span:last-child {
+  color: var(--gold);
+}
+
+.summary .btn {
+  display: block;
+  text-align: center;
+}
+
+/* on narrower screens, the summary drops below the seat map */
+@media (max-width: 900px) {
+  .seats-page {
+    flex-direction: column;
+  }
+
+  .summary {
+    width: 100%;
+  }
+}
+
+/* 8. FOOTER */
 .site-footer {
   padding: 1.5rem 1.25rem;
   text-align: center;
