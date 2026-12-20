@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your ticket | The Last Byte Cinema</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Limelight&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/booking-utils.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/ticket.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">The Last Byte</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="my-bookings.html">My Bookings</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="ticket-page" id="ticket-page">
+      <h1 class="page-title">You are all set</h1>
+      <p class="ticket-intro" id="ticket-intro"></p>
+
+      <!-- ticket.js fills in every empty spot below -->
+      <article class="ticket" aria-label="Your ticket">
+        <div class="ticket__main">
+          <p class="ticket__cinema">The Last Byte Cinema</p>
+          <h2 class="ticket__movie" id="ticket-movie"></h2>
+          <p class="ticket__time" id="ticket-time"></p>
+
+          <dl class="ticket__details">
+            <div>
+              <dt>Hall</dt>
+              <dd id="ticket-hall"></dd>
+            </div>
+            <div>
+              <dt>Seats</dt>
+              <dd id="ticket-seats"></dd>
+            </div>
+            <div>
+              <dt id="ticket-total-label"></dt>
+              <dd id="ticket-total"></dd>
+            </div>
+          </dl>
+
+          <p class="ticket__holder" id="ticket-holder"></p>
+        </div>
+
+        <div class="ticket__stub">
+          <div>
+            <p class="ticket__stub-label">Booking code</p>
+            <p class="ticket__code" id="ticket-code"></p>
+          </div>
+          <div class="ticket__barcode" aria-hidden="true"></div>
+        </div>
+      </article>
+
+      <div class="ticket-actions">
+        <button class="btn" type="button" id="print-button">Print ticket</button>
+        <a class="btn btn--outline" href="index.html">Back to Now Showing</a>
+      </div>
+    </section>
+
+    <!-- shown when the code in the address matches no saved booking -->
+    <p class="not-found" id="not-found" hidden>
+      We could not find that ticket. <a href="index.html">Back to Now Showing</a>
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> The Last Byte Cinema. A fictional cinema built for learning.</p>
+  </footer>
+
+</body>
+</html>

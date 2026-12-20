@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My bookings | The Last Byte Cinema</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Limelight&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/booking-utils.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/my-bookings.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">The Last Byte</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="my-bookings.html" aria-current="page">My Bookings</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="page-title">My bookings</h1>
+    <p class="show-info">Bookings are saved in this browser, on this device.</p>
+
+    <!-- my-bookings.js fills this list with one card per booking -->
+    <div class="booking-list" id="booking-list"></div>
+
+    <p class="empty-state" id="empty-state" hidden>
+      No bookings yet. <a href="index.html">Pick a film</a> and your tickets will show up here.
+    </p>
+
+    <p class="seat-message" id="bookings-message" role="status"></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> The Last Byte Cinema. A fictional cinema built for learning.</p>
+  </footer>
+
+</body>
+</html>
