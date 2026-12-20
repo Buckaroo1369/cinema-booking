@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/movies.js" defer></script>
   <script src="js/booking-utils.js" defer></script>
+  <script src="js/storage.js" defer></script>
   <script src="js/checkout.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
@@ -21,6 +22,7 @@
     <a class="brand" href="index.html">The Last Byte</a>
     <nav class="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
+      <a href="my-bookings.html">My Bookings</a>
     </nav>
   </header>
 
@@ -30,6 +32,10 @@
       <!-- novalidate turns off the browser's own pop-up errors, so ours can show instead -->
       <form class="checkout-form" id="checkout-form" novalidate>
         <h1 class="page-title">Checkout</h1>
+        <p class="hold-banner" id="hold-banner">
+          Your seats are held for <strong id="hold-time">05:00</strong>.
+          Finish paying before the timer ends or they go back on sale.
+        </p>
 
         <h2 class="form-heading">Your details</h2>
         <div class="field-row">
@@ -89,6 +95,14 @@
 
         <p class="form-note">Demo only. No real payment is made, and the card number above is a test number.</p>
         <p class="form-status" id="form-status" role="status"></p>
+        <div class="alert" id="decline-alert" role="alert" hidden>
+          <h2 class="alert__title">Payment declined</h2>
+          <p id="decline-message"></p>
+          <div class="alert__actions">
+            <button class="btn" type="button" id="try-again">Try again</button>
+            <button class="btn btn--outline" type="button" id="change-method">Change method</button>
+          </div>
+        </div>
       </form>
 
       <aside class="summary">
@@ -119,6 +133,13 @@
       We could not find that booking. <a href="index.html">Back to Now Showing</a>
     </p>
   </main>
+
+  <!-- covers the page while the (fake) payment is being processed -->
+  <div class="processing" id="processing" role="status" hidden>
+    <div class="spinner" aria-hidden="true"></div>
+    <h2 class="processing__title">Processing payment</h2>
+    <p>This takes a few seconds. Please keep this page open.</p>
+  </div>
 
   <footer class="site-footer">
     <p>&copy; <span id="year"></span> The Last Byte Cinema. A fictional cinema built for learning.</p>

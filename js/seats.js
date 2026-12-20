@@ -75,6 +75,10 @@ function getTakenSeats() {
         taken.add(`${row}${number}`);
       }
     }
+      // seats that were really booked on this site count as taken too
+    getBookedSeats(booking.movie.id, booking.date, booking.time).forEach(function (seatId) {
+        taken.add(seatId);
+    });   
   });
 
   return taken;

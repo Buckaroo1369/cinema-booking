@@ -48,6 +48,23 @@ function getBookingByCode(code) {
   });
 }
 
+/**
+ * Removes one booking from the saved list, by its code.
+ * Returns true if the list was saved again, false if the browser refused.
+ */
+function deleteBooking(code) {
+  const remaining = loadBookings().filter(function (booking) {
+    return booking.code !== code;
+  });
+
+  try {
+    localStorage.setItem(BOOKINGS_KEY, JSON.stringify(remaining));
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
 
 /**
  * Returns every seat already booked for one showing, like ["A1", "A2", "C4"].

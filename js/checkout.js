@@ -513,6 +513,7 @@ function initCheckout() {
   showOrderSummary();
   updateCardFieldsVisibility();
   setUpFormEvents();
+  startHoldTimer();
 }
 
 
