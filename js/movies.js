@@ -121,7 +121,7 @@ const movies = [
     title: "Addicted Heroin",
     genre: "Romance",
     tagline: "Some habits you never want to break.",
-    poster: "images/posters/addicted-heroin.jpg",
+    poster: "images/posters/addicted-heroin.png",
     posterHasTitle: true,
     runtime: 100,
     hall: 7,
