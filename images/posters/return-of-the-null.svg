@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="A hooded figure holding an empty glowing ring">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#120a24"/>
+      <stop offset="1" stop-color="#3b1f6b"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- background -->
+  <rect width="400" height="600" fill="url(#bg)"/>
+
+  <!-- stars -->
+  <g fill="#f4ead5" opacity="0.65">
+    <circle cx="50" cy="70" r="2"/>
+    <circle cx="340" cy="55" r="2.5"/>
+    <circle cx="370" cy="180" r="1.5"/>
+    <circle cx="30" cy="230" r="1.5"/>
+    <circle cx="120" cy="130" r="1.5"/>
+    <circle cx="310" cy="140" r="2"/>
+  </g>
+
+  <!-- the hooded figure: cloak, hood, and the arm reaching out -->
+  <g fill="#07030d">
+    <path d="M200 250 C160 250 140 300 130 460 L270 460 C260 300 240 250 200 250 Z"/>
+    <path d="M200 190 C165 190 155 235 160 262 L240 262 C245 235 235 190 200 190 Z"/>
+  </g>
+  <line x1="238" y1="295" x2="268" y2="322" stroke="#07030d" stroke-width="22" stroke-linecap="round"/>
+
+  <!-- the empty face and two glowing eyes -->
+  <ellipse cx="200" cy="232" rx="19" ry="22" fill="#000"/>
+  <circle cx="193" cy="230" r="2.5" fill="#f0b429"/>
+  <circle cx="207" cy="230" r="2.5" fill="#f0b429"/>
+
+  <!-- the orb: a ring with nothing inside -->
+  <circle cx="288" cy="318" r="40" fill="none" stroke="#f0b429" stroke-width="6" filter="url(#glow)"/>
+</svg>

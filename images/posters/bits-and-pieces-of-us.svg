@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="A house built from zeros and ones in front of a setting sun">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a1330"/>
+      <stop offset="0.6" stop-color="#a8442f"/>
+      <stop offset="1" stop-color="#f6b25c"/>
+    </linearGradient>
+    <!-- one tile: a zero (ring) and a one (bar), repeated to texture the house -->
+    <pattern id="bits" width="22" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="13" r="5" fill="none" stroke="#ffd9a0" stroke-width="2"/>
+      <rect x="15" y="7" width="3" height="12" fill="#ffd9a0"/>
+    </pattern>
+  </defs>
+
+  <!-- background -->
+  <rect width="400" height="600" fill="url(#bg)"/>
+
+  <!-- the sun, sinking behind the house -->
+  <circle cx="200" cy="300" r="105" fill="#ffd48a" opacity="0.9"/>
+
+  <!-- the ground -->
+  <rect x="0" y="440" width="400" height="160" fill="#241024"/>
+
+  <!-- the house: a dark shape first, then the same shape filled with bits -->
+  <polygon points="105,300 200,215 295,300 295,440 105,440" fill="#241024"/>
+  <polygon points="105,300 200,215 295,300 295,440 105,440" fill="url(#bits)"/>
+
+  <!-- a lit doorway -->
+  <rect x="182" y="385" width="36" height="55" rx="3" fill="#ffd48a"/>
+</svg>
