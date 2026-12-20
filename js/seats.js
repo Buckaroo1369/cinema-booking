@@ -8,9 +8,7 @@
 const ROWS = ["A", "B", "C", "D", "E", "F"];
 const SEATS_PER_ROW = 8;
 const AISLE_AFTER_SEAT = 4;          // the walkway sits after this seat number
-const TICKET_PRICE = 250;
 const MAX_SEATS = 6;                 // most seats one person can book at once
-const CURRENCY = "\u20B1";           // the peso sign
 
 // The booking in progress. Starts empty, fills up as the visitor clicks.
 const booking = {
@@ -81,18 +79,6 @@ function getTakenSeats() {
 
   return taken;
 }
-
-
-/**
- * Turns "2026-12-19" into "Sat, Dec 19" for display.
- */
-function formatDateLabel(dateValue) {
-  const [year, month, day] = dateValue.split("-").map(Number);
-  const date = new Date(year, month - 1, day);   // months start at 0
-
-  return date.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
-}
-
 
 /**
  * Shows a short message under the legend. Pass "" to clear it.
