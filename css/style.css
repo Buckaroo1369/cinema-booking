@@ -692,7 +692,120 @@ button.btn {
   cursor: pointer;
 }
 
-/* 9. FOOTER */
+/* 9. PAYMENT: HOLD TIMER, PROCESSING SCREEN, DECLINE MESSAGE */
+.hold-banner {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  background: var(--ink-raised);
+  border-left: 4px solid var(--gold);
+  border-radius: 0.25rem;
+}
+
+.hold-banner strong {
+  color: var(--gold);
+}
+
+.hold-banner--expired {
+  border-left-color: #ff8a96;
+}
+
+.hold-banner a {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.alert {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  background: var(--ink-raised);
+  border: 2px solid #ff8a96;
+  border-radius: 0.5rem;
+}
+
+.alert__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.4rem;
+  color: #ff8a96;
+}
+
+.alert p {
+  margin: 0;
+}
+
+.alert__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* the buttons in the alert should fit their text, not stretch to full width */
+.alert__actions button.btn {
+  width: auto;
+}
+
+.btn--outline {
+  color: var(--ivory);
+  background: transparent;
+  border: 1px solid #6b5c85;
+}
+
+button.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* the full-screen "Processing payment" cover */
+.processing {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  text-align: center;
+  background: rgba(14, 10, 20, 0.92);
+}
+
+.processing__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.8rem;
+}
+
+.processing p {
+  margin: 0;
+  color: var(--ivory-dim);
+}
+
+.spinner {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 0.5rem;
+  border: 5px solid #2c2436;
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* people who asked for less motion get a much slower spin */
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 4s;
+  }
+}
+
+/* 10. FOOTER */
 .site-footer {
   padding: 1.5rem 1.25rem;
   text-align: center;

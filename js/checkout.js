@@ -13,6 +13,16 @@ const order = {
   total: 0
 };
 
+// Settings you can change in one place
+const HOLD_MINUTES = 5;                        // how long seats are held
+const PROCESSING_MS = 2500;                    // how long the fake payment "thinks"
+const DECLINE_TEST_CARD = "4000000000000002";  // this test card is always declined
+
+// What is happening right now
+let holdTimerId = null;
+let holdEndTime = 0;
+let isHoldExpired = false;
+let isPaying = false;
 
 /**
  * Reads the booking from the address (checkout.html?movie=...&date=...&time=...&seats=C4,C5).
@@ -56,7 +66,6 @@ function showOrderSummary() {
   document.getElementById("summary-total").textContent = `${CURRENCY}${order.total}`;
   document.getElementById("pay-button").textContent = `Pay ${CURRENCY}${order.total}`;
 }
-
 
 /* ---------- The checkers ----------
    Each one takes what the visitor typed and returns an error message,
@@ -207,22 +216,247 @@ function formatCvcInput(event) {
   event.target.value = event.target.value.replace(/\D/g, "").slice(0, 3);
 }
 
+/* ---------- The seat hold timer ---------- */
+
+/** The key under which we remember when this hold ends (so a refresh does not reset it). */
+function getHoldStorageKey() {
+  return `lastbyte.hold|${order.movie.id}|${order.date}|${order.time}|${order.seats.join(",")}`;
+}
+
+
+/**
+ * Returns the moment (in milliseconds) when this hold ends.
+ * The first visit starts a new hold; a refresh reuses the one already running.
+ */
+function loadHoldEndTime() {
+  const newEndTime = Date.now() + HOLD_MINUTES * 60 * 1000;
+
+  try {
+    const saved = Number(sessionStorage.getItem(getHoldStorageKey()));
+
+    if (saved) {
+      return saved;
+    }
+
+    sessionStorage.setItem(getHoldStorageKey(), String(newEndTime));
+  } catch (error) {
+    // storage blocked: the timer still works, it just resets on refresh
+  }
+
+  return newEndTime;
+}
+
+
+/** Forgets the hold, so the next visit starts a fresh one. */
+function clearHoldEndTime() {
+  try {
+    sessionStorage.removeItem(getHoldStorageKey());
+  } catch (error) {
+    // nothing to clean up
+  }
+}
+
+
+/** Turns milliseconds into "04:32". */
+function formatCountdown(milliseconds) {
+  const totalSeconds = Math.max(0, Math.ceil(milliseconds / 1000));
+  const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+  const seconds = String(totalSeconds % 60).padStart(2, "0");
+
+  return `${minutes}:${seconds}`;
+}
+
+
+/**
+ * The hold ran out: tell the visitor, switch off the Pay button,
+ * and offer a link back to the seat map.
+ */
+function expireHold() {
+  isHoldExpired = true;
+  clearInterval(holdTimerId);
+  clearHoldEndTime();
+
+  const banner = document.getElementById("hold-banner");
+  banner.classList.add("hold-banner--expired");
+  banner.textContent = "Your hold has expired, so these seats went back on sale. ";
+
+  const params = new URLSearchParams({
+    movie: order.movie.id,
+    date: order.date,
+    time: order.time
+  });
+
+  const link = document.createElement("a");
+  link.href = `seats.html?${params.toString()}`;
+  link.textContent = "Pick seats again";
+  banner.appendChild(link);
+
+  document.getElementById("pay-button").disabled = true;
+}
+
+
+/**
+ * Runs every second: refreshes the countdown, or expires the hold at zero.
+ * A payment that is already in progress is never cut off by the timer.
+ */
+function updateHoldTimer() {
+  if (isHoldExpired) {
+    return;
+  }
+
+  const remaining = holdEndTime - Date.now();
+
+  if (remaining <= 0 && !isPaying) {
+    expireHold();
+    return;
+  }
+
+  document.getElementById("hold-time").textContent = formatCountdown(remaining);
+}
+
+
+/** Starts the countdown. */
+function startHoldTimer() {
+  holdEndTime = loadHoldEndTime();
+  holdTimerId = setInterval(updateHoldTimer, 1000);
+  updateHoldTimer();
+}
+
+
+/* ---------- The (fake) payment ---------- */
+
+/**
+ * Pretends to talk to a payment provider.
+ * Returns a Promise: a result that arrives LATER. After a short wait,
+ * it delivers { approved: true } or { approved: false, reason: "..." }.
+ */
+function processPayment(method, cardNumber) {
+  return new Promise(function (resolve) {
+    setTimeout(function () {
+      if (method === "card" && cardNumber === DECLINE_TEST_CARD) {
+        resolve({ approved: false, reason: "Your card was declined by the bank." });
+      } else {
+        resolve({ approved: true });
+      }
+    }, PROCESSING_MS);
+  });
+}
+
+
+/**
+ * Shows or hides the "Processing payment" screen, and locks the Pay button
+ * so it cannot be pressed twice.
+ */
+function setProcessing(isOn) {
+  isPaying = isOn;
+  document.getElementById("processing").hidden = !isOn;
+  document.getElementById("pay-button").disabled = isOn;
+}
+
+
+function showDeclineAlert(reason) {
+  const timeLeft = formatCountdown(holdEndTime - Date.now());
+
+  document.getElementById("decline-message").textContent =
+    `${reason} No money was taken. Your seats are still held for ${timeLeft}.`;
+  document.getElementById("decline-alert").hidden = false;
+  document.getElementById("try-again").focus();
+}
+
+
+function hideDeclineAlert() {
+  document.getElementById("decline-alert").hidden = true;
+}
+
+
+/**
+ * Checks that nobody booked one of our seats while we were on this page
+ * (for example in another tab).
+ */
+function areSeatsStillFree() {
+  const bookedSeats = getBookedSeats(order.movie.id, order.date, order.time);
+
+  return !order.seats.some(function (seatId) {
+    return bookedSeats.includes(seatId);
+  });
+}
+
+
+/**
+ * Builds the booking record that gets saved and shown on the ticket.
+ * Note what is NOT in it: the card number. Real sites never store that.
+ */
+function createBookingRecord(method) {
+  return {
+    code: generateBookingCode(),
+    movieId: order.movie.id,
+    movieTitle: order.movie.title,
+    hall: order.movie.hall,
+    date: order.date,
+    time: order.time,
+    seats: order.seats,
+    total: order.total,
+    method: method,
+    status: method === "counter" ? "Pay at the counter" : "Paid",
+    name: document.getElementById("name").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    createdAt: new Date().toISOString()
+  };
+}
 
 /**
  * Runs when the visitor presses "Pay".
  */
-function handleSubmit(event) {
+async function handleSubmit(event) {
   event.preventDefault();      // stops the browser from reloading the page
 
+  // ignore a second click while a payment is already running
+  if (isPaying) {
+    return;
+  }
+
   const status = document.getElementById("form-status");
+  hideDeclineAlert();
+
+  if (isHoldExpired) {
+    status.textContent = "Your hold has expired. Please pick your seats again.";
+    return;
+  }
 
   if (!validateForm()) {
     status.textContent = "Please fix the highlighted fields.";
     return;
   }
 
-  // temporary: the real payment arrives in the next commit
-  status.textContent = "Your details look good. Payment comes in the next step.";
+  status.textContent = "";
+
+  if (!areSeatsStillFree()) {
+    status.textContent = "Sorry, those seats were just booked. Please pick different seats.";
+    return;
+  }
+
+  const method = getSelectedMethod();
+  const cardNumber = document.getElementById("card").value.replace(/\s/g, "");
+
+  // "await" pauses THIS function until the payment answers, without freezing the page
+  setProcessing(true);
+  const result = await processPayment(method, cardNumber);
+  setProcessing(false);
+
+  if (!result.approved) {
+    showDeclineAlert(result.reason);
+    return;
+  }
+
+  const record = createBookingRecord(method);
+
+  if (!saveBooking(record)) {
+    status.textContent = "We could not save your booking in this browser. Please allow site storage and try again.";
+    return;
+  }
+
+  clearHoldEndTime();
+  window.location.href = `ticket.html?code=${record.code}`;
 }
 
 
@@ -231,6 +465,16 @@ function handleSubmit(event) {
  */
 function setUpFormEvents() {
   document.getElementById("checkout-form").addEventListener("submit", handleSubmit);
+
+  document.getElementById("try-again").addEventListener("click", function () {
+    hideDeclineAlert();
+    document.getElementById("card").focus();
+  });
+
+  document.getElementById("change-method").addEventListener("click", function () {
+    hideDeclineAlert();
+    document.querySelector('input[name="payment"]').focus();
+  });
 
   document.querySelectorAll('input[name="payment"]').forEach(function (radio) {
     radio.addEventListener("change", updateCardFieldsVisibility);
