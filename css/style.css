@@ -804,8 +804,174 @@ button.btn:disabled {
     animation-duration: 4s;
   }
 }
+/* 10. TICKET PAGE */
+.ticket-intro {
+  margin: 0.5rem 0 0;
+  color: var(--ivory-dim);
+}
 
-/* 10. FOOTER */
+.ticket {
+  display: flex;
+  max-width: 760px;
+  margin: 2rem 0;
+}
+
+/* the big left part, cream paper with dark text */
+.ticket__main {
+  flex: 1;
+  padding: 2rem 2.5rem;
+  color: var(--ink);
+  background: var(--ivory);
+  border-radius: 0.9rem 0 0 0.9rem;
+}
+
+.ticket__cinema {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #4a4033;
+}
+
+.ticket__movie {
+  margin: 0.5rem 0 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 5vw, 2.75rem);
+  line-height: 1.1;
+}
+
+.ticket__time {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.ticket__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  margin: 1.75rem 0 0;
+}
+
+.ticket__details dt {
+  font-size: 0.9rem;
+  color: #4a4033;
+}
+
+.ticket__details dd {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.ticket__holder {
+  margin: 1.5rem 0 0;
+  font-size: 0.95rem;
+  color: #4a4033;
+}
+
+/* the gold tear-off part on the right */
+.ticket__stub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: 220px;
+  padding: 2rem 1.5rem;
+  color: var(--ink);
+  background: var(--gold);
+  border-left: 3px dashed var(--ink);
+  border-radius: 0 0.9rem 0.9rem 0;
+}
+
+/* two page-colored circles bitten out of the ticket at the tear line */
+.ticket__stub::before,
+.ticket__stub::after {
+  content: "";
+  position: absolute;
+  left: -15.5px;
+  width: 28px;
+  height: 28px;
+  background: var(--ink);
+  border-radius: 50%;
+}
+
+.ticket__stub::before { top: -14px; }
+.ticket__stub::after  { bottom: -14px; }
+
+.ticket__stub-label {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.ticket__code {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+
+/* a barcode look-alike: two stripe patterns layered on top of each other */
+.ticket__barcode {
+  height: 64px;
+  background:
+    repeating-linear-gradient(90deg, var(--ink) 0 3px, transparent 3px 6px),
+    repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 9px);
+}
+
+.ticket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* the Print button is a <button>, so undo the full-width style from the checkout page */
+.ticket-actions button.btn {
+  width: auto;
+}
+
+/* on phones, the stub moves under the main part */
+@media (max-width: 640px) {
+  .ticket {
+    flex-direction: column;
+  }
+
+  .ticket__main {
+    border-radius: 0.9rem 0.9rem 0 0;
+  }
+
+  .ticket__stub {
+    width: auto;
+    border-left: 0;
+    border-top: 3px dashed var(--ink);
+    border-radius: 0 0 0.9rem 0.9rem;
+  }
+
+  .ticket__stub::before,
+  .ticket__stub::after {
+    display: none;
+  }
+}
+
+/* when printing: drop the menus and buttons, and use dark text on white */
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .site-header,
+  .site-footer,
+  .ticket-actions {
+    display: none;
+  }
+
+  .page-title,
+  .ticket-intro {
+    color: #000;
+  }
+}
+
+/* 11. FOOTER */
 .site-footer {
   padding: 1.5rem 1.25rem;
   text-align: center;
