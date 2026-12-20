@@ -40,9 +40,7 @@ body {
   line-height: 1.6;
   color: var(--ivory);
   /* a soft "projector beam" of gold light falling from the top of the page */
-  background:
-    radial-gradient(ellipse at 50% -10%, rgba(240, 180, 41, 0.14), transparent 60%),
-    var(--ink);
+  background: var(--ink);      /* plain fallback; the sky (section 2b) sits on top of it */
 }
 
 main {
@@ -62,7 +60,58 @@ a {
   outline: 3px solid var(--gold);
   outline-offset: 3px;
 }
+/* 2b. SKY BACKGROUND
+   Stars, meteors, and the dawn glow. The elements are built by main.js. */
+.sky {
+  position: fixed;                 /* stays put while the page scrolls */
+  inset: 0;
+  z-index: -1;                     /* behind all page content */
+  overflow: hidden;
+  pointer-events: none;            /* clicks pass straight through to the page */
+  background:
+    /* the sun about to rise, glowing just below the bottom edge */
+    radial-gradient(ellipse 70% 28% at 50% 100%, rgba(255, 170, 90, 0.28), transparent 70%),
+    /* night at the top, fading to a plum and rose dawn at the bottom */
+    linear-gradient(to bottom, #07041a 0%, #12092e 45%, #2f1348 70%, #54224b 88%, #6b2a4f 100%);
+}
 
+.star {
+  position: absolute;
+  background: var(--ivory);
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle var(--twinkle-time, 4s) ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.15; }
+  to   { opacity: 0.9; }
+}
+
+/* A meteor is a thin line with a bright head on the left and a fading tail.
+   It is tilted 35 degrees and slides toward its head, so it falls to the lower left. */
+.meteor {
+  position: absolute;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #fff, rgba(255, 255, 255, 0));
+  box-shadow: 0 0 8px 1px rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  animation: meteor-fall 1.2s ease-in forwards;
+}
+
+@keyframes meteor-fall {
+  0%   { opacity: 0; transform: rotate(-35deg) translateX(0); }
+  15%  { opacity: 1; }
+  100% { opacity: 0; transform: rotate(-35deg) translateX(-900px); }
+}
+
+/* people who asked for less motion get steady stars (and main.js skips the meteors) */
+@media (prefers-reduced-motion: reduce) {
+  .star {
+    animation: none;
+  }
+}
 
 /* 3. HEADER */
 .site-header {
